@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "vn.tung.quet_van_ban"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
