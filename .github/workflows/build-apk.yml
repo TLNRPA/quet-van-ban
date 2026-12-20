@@ -1,0 +1,51 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Lấy code
+        uses: actions/checkout@v4
+
+      - name: Cài Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Cài Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # Ghim đúng bản đã dùng để kiểm tra code. Muốn dùng bản stable mới
+          # nhất thì xoá dòng flutter-version.
+          flutter-version: 3.50.3
+          cache: true
+
+      - name: Tải thư viện
+        run: flutter pub get
+
+      - name: Kiểm tra code
+        run: flutter analyze
+
+      - name: Build APK release (ký debug)
+        run: flutter build apk --release
+
+      - name: Đổi tên APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk quet-van-ban-${{ github.run_number }}.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: quet-van-ban-${{ github.run_number }}
+          path: quet-van-ban-${{ github.run_number }}.apk
+          retention-days: 30
