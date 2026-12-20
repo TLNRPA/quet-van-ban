@@ -16,11 +16,11 @@ jobs:
       - name: Lấy code
         uses: actions/checkout@v5
 
-      - name: Cài Java 17
+      - name: Cài Java 21
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Cài Flutter
         uses: subosito/flutter-action@v2
